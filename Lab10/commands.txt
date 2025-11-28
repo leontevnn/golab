@@ -1,0 +1,28 @@
+======== 1 ========
+go run main.go hash -algo sha256 -s "(text)"
+
+go run main.go verify -algo sha256 -s "(text)" -h "(hash)"
+
+======== 2 ========
+go run main.go aes-encrypt -key "(secret key)" -s "(text)"
+
+go run main.go aes-decrypt -key "(secret key)" -ct "Ebjbfmwek7R1k0udvHrSqV/52HP9PxgRWyEhV4xl5Ws="
+
+======== 3 ========
+go run main.go rsa-gen -priv priv.pem -pub pub.pem
+
+go run main.go sign -priv priv.pem -m "hello"
+
+go run main.go verify-sign -pub pub.pem -m "hello" -sig "fdQ7VhG+hG10PTFThPP4o2UAZmw/CDJ407dUN8lrGfiauKpkZQgZJYDHan8NyA9RNW3b0WCv5lEklTd4wuioHy9DyghKSM84Mp+7Vqlq/7dLqd2l7ZdH30XP71wJW2kA12VnlMXm9Fu6SK4JV/ApErbLRfGeFhn2rgq0rjf4awQVHuL3ewckKENpx12axAQSk4pmGehP4/4XHUvhNrrFAS1s8DZyjJjyAjqc+bXoHeS/7yZjTyaS7LoMZnlsgNUWulf9Uq8She0c3wq4fntZ/2Ubt+VcwXJdsFm04RRiGVwEc5KLTkkit3CWLXXlAo1T/iL1Dt0F6PCjTwwU8MQipg=="
+
+======== 4 ========
+go run main.go tls-server -gen
+
+go run main.go tls-client -m "test message"
+
+======== 5 ========
+go run main.go rest-server
+
+curl.exe -X POST -d '{\"user\":\"admin\",\"pass\":\"adminpass\"}' -H "Content-Type: application/json" http://localhost:8080/login
+
+curl.exe -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjMxMTI1NzUsInJvbGUiOiJhZG1pbiIsInN1YiI6ImFkbWluIn0.sdg2jg_Aq2VfqdMMJqzUPltoaVrjuOZaSviwk8_4gMc" http://localhost:8080/admin

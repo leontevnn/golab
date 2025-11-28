@@ -1,0 +1,29 @@
+1 шаг запросы
+
+# Получить всех пользователей
+curl http://localhost:8080/users
+
+# Получить пользователя по ID
+curl http://localhost:8080/users/1
+
+# Создать нового пользователя
+curl -X POST http://localhost:8080/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"New User","email":"new@example.com","age":28}'
+
+# Обновить пользователя
+curl -X PUT http://localhost:8080/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Updated Name","email":"updated@example.com","age":30}'
+
+# Удалить пользователя
+curl -X DELETE http://localhost:8080/users/1
+
+# Пагинация и фильтрация
+curl "http://localhost:8080/users?page=1&limit=2"
+curl "http://localhost:8080/users?name=John"
+curl "http://localhost:8080/users?age=25"
+
+
+2 шаг тестирование
+go test ./tests/ -v
